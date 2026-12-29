@@ -1,0 +1,10 @@
+app_name = "cinema"
+app_title = "Cinema"
+app_publisher = "Shivam Dynamics"
+app_description = "Family film library and watch diary"
+app_email = "admin@shivamdynamics.com"
+app_license = "mit"
+after_install = "cinema.setup.after_install"
+has_permission = {d: "cinema.perms.own" for d in ("Cinema Watch Log", "Cinema Watchlist", "Cinema Review", "Cinema Suggestion")}
+role_home_page = {"Cinema Member": "cinema"}
+scheduler_events = {"daily_long": ["cinema.sync.daily"]}

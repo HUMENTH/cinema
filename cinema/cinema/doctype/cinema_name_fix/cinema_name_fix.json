@@ -1,0 +1,42 @@
+{
+ "doctype": "DocType",
+ "name": "Cinema Name Fix",
+ "module": "Cinema",
+ "engine": "InnoDB",
+ "autoname": "field:en",
+ "title_field": null,
+ "modified": "2026-12-29 00:00:00",
+ "fields": [
+  {
+   "fieldname": "en",
+   "fieldtype": "Data",
+   "label": "En"
+  },
+  {
+   "fieldname": "hi",
+   "fieldtype": "Data",
+   "label": "Hi"
+  }
+ ],
+ "field_order": [
+  "en",
+  "hi"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "Cinema Member",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ]
+}

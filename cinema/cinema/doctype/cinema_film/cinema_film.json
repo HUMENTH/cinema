@@ -1,0 +1,182 @@
+{
+ "doctype": "DocType",
+ "name": "Cinema Film",
+ "module": "Cinema",
+ "engine": "InnoDB",
+ "autoname": "field:film_key",
+ "title_field": "title",
+ "modified": "2026-12-29 00:00:00",
+ "fields": [
+  {
+   "fieldname": "film_key",
+   "fieldtype": "Data",
+   "label": "Film Key"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "title_hi",
+   "fieldtype": "Data",
+   "label": "Title Hi"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "search_index": 1
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Data",
+   "label": "Origin"
+  },
+  {
+   "fieldname": "poster",
+   "fieldtype": "Long Text",
+   "label": "Poster"
+  },
+  {
+   "fieldname": "backdrop",
+   "fieldtype": "Data",
+   "label": "Backdrop"
+  },
+  {
+   "fieldname": "tmdb_id",
+   "fieldtype": "Int",
+   "label": "Tmdb Id",
+   "search_index": 1
+  },
+  {
+   "fieldname": "overview",
+   "fieldtype": "Long Text",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "overview_hi",
+   "fieldtype": "Long Text",
+   "label": "Overview Hi"
+  },
+  {
+   "fieldname": "runtime",
+   "fieldtype": "Int",
+   "label": "Runtime"
+  },
+  {
+   "fieldname": "certificate",
+   "fieldtype": "Data",
+   "label": "Certificate"
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Float",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "revenue",
+   "fieldtype": "Float",
+   "label": "Revenue"
+  },
+  {
+   "fieldname": "original_language",
+   "fieldtype": "Data",
+   "label": "Original Language"
+  },
+  {
+   "fieldname": "languages",
+   "fieldtype": "Small Text",
+   "label": "Languages"
+  },
+  {
+   "fieldname": "genres",
+   "fieldtype": "Small Text",
+   "label": "Genres"
+  },
+  {
+   "fieldname": "director",
+   "fieldtype": "Small Text",
+   "label": "Director"
+  },
+  {
+   "fieldname": "cast_text",
+   "fieldtype": "Small Text",
+   "label": "Cast Text"
+  },
+  {
+   "fieldname": "cast_json",
+   "fieldtype": "Long Text",
+   "label": "Cast Json"
+  },
+  {
+   "fieldname": "trailer",
+   "fieldtype": "Data",
+   "label": "Trailer"
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Float",
+   "label": "Rating"
+  },
+  {
+   "fieldname": "votes",
+   "fieldtype": "Int",
+   "label": "Votes"
+  },
+  {
+   "fieldname": "release_date",
+   "fieldtype": "Date",
+   "label": "Release Date",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tmdb_synced",
+   "fieldtype": "Datetime",
+   "label": "Tmdb Synced"
+  }
+ ],
+ "field_order": [
+  "film_key",
+  "title",
+  "title_hi",
+  "year",
+  "origin",
+  "poster",
+  "backdrop",
+  "tmdb_id",
+  "overview",
+  "overview_hi",
+  "runtime",
+  "certificate",
+  "budget",
+  "revenue",
+  "original_language",
+  "languages",
+  "genres",
+  "director",
+  "cast_text",
+  "cast_json",
+  "trailer",
+  "rating",
+  "votes",
+  "release_date",
+  "tmdb_synced"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "Cinema Member",
+   "read": 1,
+   "create": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "doctype": "DocType",
+ "name": "Cinema Review",
+ "module": "Cinema",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "title_field": null,
+ "modified": "2026-12-29 00:00:00",
+ "fields": [
+  {
+   "fieldname": "film",
+   "fieldtype": "Link",
+   "label": "Film",
+   "options": "Cinema Film",
+   "search_index": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "search_index": 1,
+   "read_only": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "stars",
+   "fieldtype": "Int",
+   "label": "Stars"
+  },
+  {
+   "fieldname": "review",
+   "fieldtype": "Small Text",
+   "label": "Review"
+  }
+ ],
+ "field_order": [
+  "film",
+  "user",
+  "stars",
+  "review"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "Cinema Member",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ]
+}
