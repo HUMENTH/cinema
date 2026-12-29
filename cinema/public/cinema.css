@@ -5,4 +5,4 @@ input,select,button{font:inherit;border:0;border-radius:.7rem;padding:.45rem .8r
 .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}.rail{display:flex;gap:1rem;overflow-x:auto}.rail .card{flex:0 0 10rem}
 .card{padding:0;background:none;text-align:left}.card img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.8rem;background:var(--t);display:grid;place-items:center}
 dialog{background:var(--s);color:var(--x);border:0;border-radius:1.2rem;width:min(96vw,60rem);padding:1.2rem}dialog::backdrop{background:#000c}.x{position:sticky;top:0;float:right}
-.cast{display:flex;gap:.7rem;overflow-x:auto}.cast button{flex:0 0 8rem;padding:0 0 .4rem}.cast img{width:100%}footer{text-align:center;opacity:.7}
+.cast{display:flex;gap:.7rem;overflow-x:auto}.cast button{flex:0 0 8rem;padding:0 0 .4rem}.cast img{width:100%}footer{text-align:center;opacity:.7}[hidden]{display:none!important}

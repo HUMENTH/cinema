@@ -34,7 +34,7 @@ def upsert(tmdb_id, origin):
     credits = m["credits"]
     cast = [[c["id"], c["name"], hindi(c["name"]), c.get("character"), c.get("profile_path")] for c in credits["cast"][:20]]
     doc.update({
-        "tmdb_id": tmdb_id, "title": m["title"], "title_hi": hi.get("title") or doc.title_hi or hindi(m["title"]),
+        "tmdb_id": tmdb_id, "title": m["title"][:140], "title_hi": (hi.get("title") or doc.title_hi or hindi(m["title"]))[:140],
         "release_date": m.get("release_date") or None, "year": int((m.get("release_date") or "0")[:4]),
         "poster": "https://image.tmdb.org/t/p/w342" + m["poster_path"] if m.get("poster_path") else "",
         "backdrop": m.get("backdrop_path"), "overview": m.get("overview"), "overview_hi": hi.get("overview"),

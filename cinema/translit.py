@@ -13,7 +13,7 @@ def word(w):
         if x == "y" and i and nxt not in V:
             x = "ee"
         if x in V:
-            out += {"a": "ा", "i": "ी"}[x] if (not nxt and cons and x in "ai") else V[x][1 if cons else 0]
+            out += {"a": "ा", "i": "ी"}[x] if (not nxt and cons and x in ("a", "i")) else V[x][1 if cons else 0]
             cons = False
         elif i and t[i - 1] in V and nxt in C and ((x == "n" and nxt not in "nyh") or (x == "m" and nxt in ("p", "b", "bh"))):
             out, cons = out + "ं", False

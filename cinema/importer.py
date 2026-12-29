@@ -1,6 +1,7 @@
 """One-time import from the standalone app's SQLite file."""
 import json
 import sqlite3
+from datetime import datetime
 
 import frappe
 
@@ -36,7 +37,7 @@ def run(path: str, domain: str = "shivamdynamics.com"):
             "runtime": d.get("runtime"), "budget": d.get("budget"), "revenue": d.get("revenue"), "certificate": d.get("cert"),
             "original_language": d.get("original_language"), "genres": ", ".join(d.get("genres", [])),
             "director": ", ".join(d.get("director", []))[:140], "trailer": d.get("trailer"),
-            "tmdb_synced": frappe.utils.convert_utc_to_system_timezone(__import__("datetime").datetime.utcfromtimestamp(f["at"])).replace(tzinfo=None) if f["at"] else None,
+            "tmdb_synced": datetime.fromtimestamp(f["at"]) if f["at"] else None,
         }).db_insert()
         if i % 1000 == 0:
             frappe.db.commit()
