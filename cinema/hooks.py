@@ -8,3 +8,5 @@ after_install = "cinema.setup.after_install"
 has_permission = {d: "cinema.perms.own" for d in ("Cinema Watch Log", "Cinema Watchlist", "Cinema Review", "Cinema Suggestion")}
 role_home_page = {"Cinema Member": "cinema"}
 scheduler_events = {"daily_long": ["cinema.sync.daily"]}
+website_route_rules = [{"from_route": "/cinema/film/<name>", "to_route": "cinema/film"}]
+standard_portal_menu_items = [{"title": "Cinema", "route": "/cinema", "role": "Cinema Member"}]

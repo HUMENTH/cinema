@@ -1,0 +1,38 @@
+{
+ "doctype": "Web Form",
+ "name": "cinema-add-film",
+ "title": "फ़िल्म जोड़ें",
+ "route": "cinema-add-film",
+ "doc_type": "Cinema Film",
+ "module": "Cinema",
+ "is_standard": 1,
+ "published": 1,
+ "login_required": 1,
+ "allow_multiple": 1,
+ "success_url": "/cinema",
+ "button_label": "जोड़ें",
+ "modified": "2026-12-30 00:00:00",
+ "web_form_fields": [
+  {
+   "doctype": "Web Form Field",
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Film name (English)",
+   "reqd": 1
+  },
+  {
+   "doctype": "Web Form Field",
+   "fieldname": "title_hi",
+   "fieldtype": "Data",
+   "label": "फ़िल्म का नाम (हिन्दी)",
+   "reqd": 0
+  },
+  {
+   "doctype": "Web Form Field",
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "वर्ष / Year",
+   "reqd": 0
+  }
+ ]
+}

@@ -9,4 +9,6 @@ def get_context(context):
         raise frappe.Redirect
     context.csrf = frappe.sessions.get_csrf_token()
     context.me = frappe.session.user
+    context.full_width = 1
+    context.no_breadcrumbs = 1
     frappe.db.commit()
