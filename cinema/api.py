@@ -19,9 +19,7 @@ def _by_names(names):
 
 @frappe.whitelist()
 def films(q: str = "", origin: str = "", year: str = "", lang: str = "", seen: str = "", page: int = 0):
-    f, o = [], []
-    if q:
-        o = [[k, "like", f"%{q}%"] for k in ("title", "title_hi", "cast_text")]
+    f = []
     if origin:
         f.append(["origin", "=", origin])
     if year:
@@ -31,7 +29,14 @@ def films(q: str = "", origin: str = "", year: str = "", lang: str = "", seen: s
     if seen:
         mine = frappe.get_all(LOG, {"user": frappe.session.user}, pluck="film")
         f.append(["name", "in" if seen == "1" else "not in", mine or [""]])
-    return _films(f, o, start=int(page) * 36)
+    start = int(page) * 36
+    if not q:
+        return _films(f, start=start)
+    like = f"%{q.strip()}%"  # title matches first, then cast matches
+    rows = _films(f, [["title", "like", like], ["title_hi", "like", like]], size=200)
+    seen_names = {r.name for r in rows}
+    rows += [r for r in _films(f, [["cast_text", "like", like]], size=200) if r.name not in seen_names]
+    return rows[start:start + 36]
 
 
 @frappe.whitelist()
