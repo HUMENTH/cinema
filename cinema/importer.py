@@ -8,7 +8,7 @@ import frappe
 from cinema.translit import hindi
 
 
-def run(path: str, domain: str = "shivamdynamics.com"):
+def run(path: str, domain: str = "shivamdynamics.com", users: dict | None = None):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     names = {}
@@ -43,7 +43,8 @@ def run(path: str, domain: str = "shivamdynamics.com"):
             frappe.db.commit()
             print(i)
     for v in db.execute("SELECT * FROM views"):
-        user = f"{(v['member'] or 'Himanshu').lower()}@{domain}"
+        member = v["member"] or "Himanshu"
+        user = (users or {}).get(member) or f"{member.lower()}@{domain}"
         key = f"import-{v['id']}"
         if frappe.db.exists("User", user) and frappe.db.exists("Cinema Film", v["film_id"]) and not frappe.db.exists("Cinema Watch Log", key):
             frappe.get_doc({"doctype": "Cinema Watch Log", "name": key, "owner": user, "user": user, "film": v["film_id"], "watched_on": v["date"] or None}).db_insert()

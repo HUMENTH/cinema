@@ -20,3 +20,7 @@ Copy /opt/stacks/cinema/data/cinema.db to a path the bench can read, then:
 ## Rules
 Members read everything, but can add/change/delete only their own log, watchlist, review and suggestion.
 Data: TMDB (personal, non-commercial use) and Wikidata. Do not feed TMDB data to AI tools.
+
+## Users and homepage
+- Create each user in Desk and give the role "Cinema Member". Members can change only their own entries.
+- Homepage is a normal setting: Website Settings > Home Page (currently "cinema").
