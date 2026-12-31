@@ -45,13 +45,16 @@ def table():
 
 
 def lookup(w):
-    """Dictionary pronunciation; unknown compounds such as doomsday are split in two."""
+    """Dictionary pronunciation, also for stem+suffix (avengers) and simple compounds."""
     t = table()
     if w in t:
         return t[w]
-    for i in range(len(w) - 3, 2, -1):
-        if w[:i] in t and w[i:] in t:
-            return t[w[:i]] + t[w[i:]]
+    for suf, add in (("s", "स"), ("rs", "र्स"), ("ers", "र्स")):
+        if w.endswith(suf) and len(w) - len(suf) >= 4 and w[: -len(suf)] in t:
+            return t[w[: -len(suf)]] + add
+    for end in ("day", "man", "men", "girl", "boy", "land", "house", "time", "light", "night", "fall", "wood", "fire", "love", "heart"):
+        if w.endswith(end) and len(w) - len(end) >= 4 and w[: -len(end)] in t:
+            return t[w[: -len(end)]] + t[end]
     return None
 
 
