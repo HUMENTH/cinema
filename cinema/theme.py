@@ -16,6 +16,14 @@ h1,h2,h3,h4,h5,h6,label,.control-label,.dropdown-item{color:#f5f0f9}
 .dropdown-menu,.page-card,.card,.web-form,.web-form-container,.web-form-header,.web-form-footer{background:#2a0f17!important;color:#f5f0f9;border-color:#4a1b26!important}
 .dropdown-item:hover{background:#4a1b26;color:#ffc857}
 .form-control,.page-card input{background:#4a1b26!important;color:#f5f0f9!important;border-color:#3a3148!important}
+.web-form-skeleton{display:none!important}
+.web-form-title,.web-form-head .ellipsis,.web-form-title h1{overflow:visible!important;white-space:normal;line-height:1.6!important;padding-top:.15em}
+.success-page{background:#2a0f17!important;border-color:#4a1b26!important;color:#fff1d6}
+.success-page .success-title,.success-page .success-message,.success-page .success-footer,.success-page p,.success-page div{color:#fff1d6!important}
+.success-page a{color:#ffc857!important;text-decoration:underline}.success-page .success-icon{stroke:#ffc857}
+.web-footer .text-muted,.web-footer .footer-info{color:#c9b8bd!important}
+.web-form .btn,.page-card .btn{min-height:44px}
+:focus-visible{outline:3px solid #ffc857!important;outline-offset:2px}
 .btn-primary{background:#ffc857!important;border-color:#ffc857!important;color:#241600!important}
 """
 
@@ -27,6 +35,7 @@ def apply():
     s = frappe.get_doc("Website Settings")
     print("previous:", repr(s.website_theme), repr(s.brand_html), repr(s.footer_powered), repr(s.copyright))
     s.website_theme = NAME
+    s.favicon = s.app_logo = "/assets/cinema/favicon.svg"
     s.brand_html = '<img src="/assets/cinema/favicon.svg" alt="" style="height:1.6rem;width:auto;margin-right:.5rem">शिवम सिनेमा'
     s.copyright = "Shivam Dynamics"
     s.footer_powered = "परिवार की फिल्म डायरी"

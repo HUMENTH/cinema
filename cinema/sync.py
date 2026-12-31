@@ -9,8 +9,13 @@ from cinema.say import speak
 from cinema.translit import hindi
 
 
+def key():
+    """Cinema Settings first; site_config is the old place."""
+    return frappe.get_doc("Cinema Settings").get_password("tmdb_key", raise_exception=False) or frappe.conf.tmdb_key
+
+
 def api(path, **params):
-    params["api_key"] = frappe.conf.tmdb_key
+    params["api_key"] = key()
     for _ in range(8):  # connections to TMDB often reset
         try:
             r = requests.get("https://api.themoviedb.org/3" + path, params=params, timeout=20)
@@ -53,7 +58,7 @@ def upsert(tmdb_id, origin):
 
 
 def daily():
-    if not frappe.conf.tmdb_key:
+    if not key():
         return
     year = getdate().year
     for origin in ("IN", "US"):
@@ -78,7 +83,7 @@ def daily():
 
 def refresh():
     """Hourly: renew the oldest TMDB data long before the 180-day purge (80 x 24 a day)."""
-    if not frappe.conf.tmdb_key:
+    if not key():
         return
     for f in frappe.get_all("Cinema Film", {"tmdb_synced": ["<", add_days(now_datetime(), -90)]}, ["tmdb_id", "origin"], order_by="tmdb_synced asc", limit=80):
         upsert(f.tmdb_id, f.origin)

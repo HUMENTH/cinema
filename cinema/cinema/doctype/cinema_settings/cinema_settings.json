@@ -1,0 +1,4 @@
+{"doctype": "DocType", "name": "Cinema Settings", "module": "Cinema", "engine": "InnoDB", "issingle": 1, "modified": "2027-01-01 00:00:00",
+ "field_order": ["tmdb_key"],
+ "fields": [{"fieldname": "tmdb_key", "fieldtype": "Password", "label": "TMDB API Key", "description": "API key (v3 auth) from themoviedb.org > Settings > API"}],
+ "permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1}]}
