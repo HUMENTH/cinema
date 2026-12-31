@@ -5,7 +5,7 @@ C = dict(zip("chh ksh ch kh gh jh th dh ph bh sh ck b c d f g h j k l m n p q r 
 V = {"aa": ("आ", "ा"), "ee": ("ई", "ी"), "oo": ("ऊ", "ू"), "ai": ("ऐ", "ै"), "au": ("औ", "ौ"), "ou": ("औ", "ौ"), "ea": ("ई", "ी"), "a": ("अ", ""), "i": ("इ", "ि"), "u": ("उ", "ु"), "e": ("ए", "े"), "o": ("ओ", "ो")}
 
 
-WORDS = dict(x.split(":") for x in "the:द of:ऑफ and:एंड a:अ my:माय we:वी he:ही she:शी you:यू me:मी is:इज in:इन on:ऑन to:टू no:नो then:देन came:केम call:कॉल missed:मिस्ड together:टुगेदर childhood:चाइल्डहुड cry:क्राय love:लव war:वॉर day:डे night:नाइट life:लाइफ man:मैन girl:गर्ल boy:बॉय story:स्टोरी king:किंग queen:क्वीन one:वन two:टू new:न्यू last:लास्ट first:फर्स्ट dark:डार्क house:हाउस city:सिटी game:गेम time:टाइम return:रिटर्न black:ब्लैक white:व्हाइट red:रेड blood:ब्लड dead:डेड part:पार्ट half:हाफ home:होम way:वे".split())
+WORDS = dict(x.split(":") for x in "avengers:अवेंजर्स doomsday:डूम्सडे the:द of:ऑफ and:एंड a:अ my:माय we:वी he:ही she:शी you:यू me:मी is:इज in:इन on:ऑन to:टू no:नो then:देन came:केम call:कॉल missed:मिस्ड together:टुगेदर childhood:चाइल्डहुड cry:क्राय love:लव war:वॉर day:डे night:नाइट life:लाइफ man:मैन girl:गर्ल boy:बॉय story:स्टोरी king:किंग queen:क्वीन one:वन two:टू new:न्यू last:लास्ट first:फर्स्ट dark:डार्क house:हाउस city:सिटी game:गेम time:टाइम return:रिटर्न black:ब्लैक white:व्हाइट red:रेड blood:ब्लड dead:डेड part:पार्ट half:हाफ home:होम way:वे".split())
 
 
 def word(w):
