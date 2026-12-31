@@ -17,9 +17,13 @@ def say(word, phones):
         if p == "ER":
             out += ("" if cons else "अ") + "र" + ("्" if nxt in C else "")
             cons = False
+        elif p == "IY" and (nxt in V or nxt == "ER"):
+            out, cons = out + ("ि" if cons else "इ") + "य", True
         elif p in V:
             if p == "AA" and "o" in word:
                 p = "AO"
+            if p == "AH" and not nxt and cons and word.endswith("a"):
+                p = "AA"
             out += ("ाय" if cons else "आय") if p == "AY" and not nxt else V[p][1 if cons else 0]
             cons = False
         elif i and nxt in C and ph[i - 1] in (*V, "ER") and ((p == "N" and nxt not in ("Y", "N", "M")) or (p == "M" and nxt in ("P", "B")) or (p == "NG" and nxt in ("K", "G"))):
@@ -40,6 +44,17 @@ def table():
     return out
 
 
+def lookup(w):
+    """Dictionary pronunciation; unknown compounds such as doomsday are split in two."""
+    t = table()
+    if w in t:
+        return t[w]
+    for i in range(len(w) - 3, 2, -1):
+        if w[:i] in t and w[i:] in t:
+            return t[w[:i]] + t[w[i:]]
+    return None
+
+
 def english(title, lang, names):
     words = re.findall("[a-z']+", title.lower())
     if lang == "en":
@@ -53,5 +68,5 @@ def speak(title, lang=None, real=None, names=None):
     """Hindi display title: pronunciation for English titles, the real Hindi name otherwise."""
     if not english(title, lang, names):
         return (real or hindi(title, names))[:140]
-    text = re.sub("[A-Za-z']+", lambda m: WORDS.get(m[0].lower()) or table().get(m[0].lower()) or hindi(m[0], names), title)
+    text = re.sub("[A-Za-z']+", lambda m: WORDS.get(m[0].lower()) or lookup(m[0].lower()) or hindi(m[0], names), title)
     return text.translate(str.maketrans("0123456789", "०१२३४५६७८९"))[:140]
