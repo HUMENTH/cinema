@@ -53,5 +53,6 @@ if(a=='fix'){const hi=prompt(b.dataset.en,b.dataset.en==cur.title?cur.title_hi:b
 if(a=='edit'){const title=prompt('Title (English)',cur.title);if(!title)return;const title_hi=prompt('हिन्दी नाम',cur.title_hi)||'',year=+prompt('Year',cur.year)||0,poster=prompt('Poster link (https://)',cur.poster||'')||'';await api('edit_film',{name:cur.name,title,title_hi,year,poster});return open_(cur.name)}
 if(a=='del'){if(!confirm(x.del+'?'))return;await api('delete_film',{name:cur.name});$('#det').close();return show()}
 return det0(e)};
+window.cineOpen=id=>open_(id);
 api('members').then(p=>{people=p;show()});
 })();

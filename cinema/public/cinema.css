@@ -1,4 +1,4 @@
-#cine{--s:#1b1622;--t:#2a2334;--x:#f5f0f9;--p:#ffb648;background:#100c14;color:var(--x);color-scheme:dark;border-radius:1rem;padding:1rem;min-height:70vh}
+#cine{--s:#2a0f17;--t:#4a1b26;--x:#f5f0f9;--p:#ffc857;background:#17060b;color:var(--x);color-scheme:dark;border-radius:1rem;padding:1rem;min-height:70vh}
 #cine h2,#cine h3{color:var(--x)}#cine .bar,#cine .ln{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 .8rem}
 #cine input,#cine select,#cine button,#cine .btn2{font:inherit;border:0;border-radius:.7rem;padding:.45rem .8rem;background:var(--t);color:var(--x)}#cine button{cursor:pointer}#cine .on{background:var(--p);color:#241600}#cine a{color:var(--p)}#cine :focus-visible{outline:3px solid var(--p)}#cine #q{flex:1}
 #cine .gr{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}#cine .rl{display:flex;gap:1rem;overflow-x:auto}#cine .rl .fc{flex:0 0 10rem}

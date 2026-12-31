@@ -4,17 +4,19 @@ import frappe
 
 NAME = "Shivam Cinema"
 SCSS = """
-body{background:#100c14;color:#f5f0f9}
-.navbar{background:#100c14!important;border-bottom:1px solid #2a2334;position:sticky;top:0;z-index:1020}
-.navbar-brand{color:#ffb648!important;font-weight:800;font-size:1.35rem}
+@import url("https://fonts.googleapis.com/css2?family=Rozha+One&display=swap");
+.navbar-brand{font-family:"Rozha One",serif}
+body{background:#17060b;color:#f5f0f9}
+.navbar{background:#17060b!important;border-bottom:1px solid #4a1b26;position:sticky;top:0;z-index:1020}
+.navbar-brand{color:#ffc857!important;font-weight:800;font-size:1.35rem}
 .navbar .nav-link,.navbar .navbar-toggler,.navbar .btn-login-area a{color:#f5f0f9!important}
-.web-footer{background:#0b080e;border-top:1px solid #2a2334;color:#aca2b8;padding:1.5rem 0;min-height:0;margin:0}
+.web-footer{background:#0f0306;border-top:1px solid #4a1b26;color:#aca2b8;padding:1.5rem 0;min-height:0;margin:0}
 .web-footer a,.web-footer .footer-powered{color:#aca2b8}
 h1,h2,h3,h4,h5,h6,label,.control-label,.dropdown-item{color:#f5f0f9}
-.dropdown-menu,.page-card,.card,.web-form,.web-form-container,.web-form-header,.web-form-footer{background:#1b1622!important;color:#f5f0f9;border-color:#2a2334!important}
-.dropdown-item:hover{background:#2a2334;color:#ffb648}
-.form-control,.page-card input{background:#2a2334!important;color:#f5f0f9!important;border-color:#3a3148!important}
-.btn-primary{background:#ffb648!important;border-color:#ffb648!important;color:#241600!important}
+.dropdown-menu,.page-card,.card,.web-form,.web-form-container,.web-form-header,.web-form-footer{background:#2a0f17!important;color:#f5f0f9;border-color:#4a1b26!important}
+.dropdown-item:hover{background:#4a1b26;color:#ffc857}
+.form-control,.page-card input{background:#4a1b26!important;color:#f5f0f9!important;border-color:#3a3148!important}
+.btn-primary{background:#ffc857!important;border-color:#ffc857!important;color:#241600!important}
 """
 
 

@@ -5,6 +5,7 @@ import frappe
 import requests
 from frappe.utils import add_days, getdate, now_datetime
 
+from cinema.say import speak
 from cinema.translit import hindi
 
 
@@ -34,7 +35,7 @@ def upsert(tmdb_id, origin):
     credits = m["credits"]
     cast = [[c["id"], c["name"], hindi(c["name"]), c.get("character"), c.get("profile_path")] for c in credits["cast"][:20]]
     doc.update({
-        "tmdb_id": tmdb_id, "title": m["title"][:140], "title_hi": doc.title_hi if doc.title_hi_locked else (hi.get("title") or doc.title_hi or hindi(m["title"]))[:140],
+        "tmdb_id": tmdb_id, "title": m["title"][:140], "title_hi": doc.title_hi if doc.title_hi_locked else speak(m["title"], m.get("original_language"), hi.get("title") or doc.title_hi),
         "release_date": m.get("release_date") or None, "year": int((m.get("release_date") or "0")[:4]),
         "poster": "https://image.tmdb.org/t/p/w342" + m["poster_path"] if m.get("poster_path") else "",
         "backdrop": m.get("backdrop_path"), "overview": m.get("overview"), "overview_hi": hi.get("overview"),
