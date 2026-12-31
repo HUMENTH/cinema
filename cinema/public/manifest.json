@@ -1,0 +1,1 @@
+{"name": "Shivam Cinema", "short_name": "Cinema", "start_url": "/cinema", "display": "standalone", "background_color": "#100c14", "theme_color": "#100c14", "icons": [{"src": "/assets/cinema/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}

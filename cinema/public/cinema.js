@@ -28,5 +28,30 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{V=b.dataset.v;sh
 for(const k of['q','origin','seen','year','lang'])$('#'+k).oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{V='all';show()},350)};
 $('#tog').onclick=()=>{L=localStorage.L=L=='hi'?'en':'hi';show()};
 addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;const a=[...($('#det').open?$('#det'):$('#cine')).querySelectorAll('button,a,input,select')].filter(x=>x.getClientRects().length);const n=a[a.indexOf(document.activeElement)+(e.key=='ArrowDown'?1:-1)];if(n){e.preventDefault();n.focus()}});
+const X={hi:{q:'⚡ झटपट टिक',t:'🎲 आज क्या देखें',go:'सुझाओ',who:'कौन देखेगा',max:'अधिकतम मिनट',lang:'भाषा (Hindi…)',none:'कुछ नहीं मिला',with:'साथ में:',ok:'मैंने भी देखी',edit:'फिल्म सुधारें',del:'हटाएँ',top:'इस साल के पसंदीदा कलाकार'},en:{q:'⚡ Quick mark',t:'🎲 Tonight',go:'Suggest',who:'Who is watching',max:'Max minutes',lang:'Language',none:'Nothing found',with:'Watched with:',ok:'I watched it too',edit:'Edit film',del:'Delete',top:'Top actors this year'}};
+let quick=false,seen=new Set();
+$('#cine .bar').insertAdjacentHTML('beforeend','<button id="qm"></button><button id="tn"></button>');
+const mark=()=>document.querySelectorAll('#view .fc').forEach(c=>c.classList.toggle('done',seen.has(c.dataset.id)));
+const picks=c=>[...document.querySelectorAll(c+':checked')].map(i=>i.value).join(',');
+const boxes=(cls,list)=>list.map(p=>'<label><input type="checkbox" class="'+cls+'" value="'+esc(p.name)+'"> '+esc(p.first_name)+'</label>').join('');
+const show0=show;show=async add=>{$('#qm').textContent=X[L].q;$('#tn').textContent=X[L].t;await show0(add);seen=new Set(await api('my_seen'));mark();
+if(V=='diary'){const r=await api('year_report',{user:$('#view').dataset.u||ME});$('#view').insertAdjacentHTML('beforeend','<h3>'+r.year+': '+r.count+' · '+r.hours+'h</h3><p>'+X[L].top+': '+r.actors.map(a=>esc(a[0])+' ('+a[1]+')').join(', ')+'</p><p>'+r.languages.map(a=>esc(a[0])+' '+a[1]).join(' · ')+'</p>')}};
+$('#qm').onclick=()=>{quick=!quick;$('#qm').classList.toggle('on',quick);if(quick&&V!='all'){V='all';show()}};
+const view0=$('#view').onclick;
+$('#view').onclick=async e=>{const b=e.target.closest('.fc');if(!quick||!b)return view0(e);(await api('quick',{film:b.dataset.id}))?seen.add(b.dataset.id):seen.delete(b.dataset.id);mark()};
+const open0=open_;open_=async id=>{await open0(id);const f=cur,x=X[L];
+const pend=f.logs.find(l=>l.user!=ME&&(l.companions||'').split(',').includes(ME)&&!f.logs.some(m=>m.user==ME&&m.watched_on==l.watched_on));
+$('#when').parentNode.insertAdjacentHTML('afterend','<p class="ln">'+x.with+boxes('cm',people.filter(p=>p.name!=ME))+(pend?'<button data-a="ok" data-d="'+(pend.watched_on||'')+'">'+esc(who(pend.user))+': '+x.ok+'</button>':'')+'<button data-a="fix" data-en="'+esc(f.title)+'">✎</button>'+(f.name.startsWith('m:')?'<button data-a="edit">'+x.edit+'</button><button data-a="del">'+x.del+'</button>':'')+'</p>')};
+$('#tn').onclick=()=>{const x=X[L];$('#det').innerHTML='<button class="x" data-a="close">✕</button><h2>'+x.t+'</h2><p class="ln">'+x.who+': '+boxes('tu',people)+'</p><p class="ln"><input id="tl" placeholder="'+x.lang+'"><input id="tm" type="number" placeholder="'+x.max+'"><button class="on" data-a="go">'+x.go+'</button></p><div class="gr" id="tr"></div>';$('#det').showModal()};
+const det0=$('#det').onclick;
+$('#det').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,x=X[L];
+if(b.dataset.id)return open_(b.dataset.id);
+if(a=='go'){const r=await api('tonight',{users:picks('.tu'),lang:$('#tl').value,minutes:+$('#tm').value||0});$('#tr').innerHTML=r.map(card).join('')||x.none;return}
+if(a=='log'){await api('log',{film:cur.name,date:$('#when').value,companions:picks('.cm')});return open_(cur.name)}
+if(a=='ok'){await api('log',{film:cur.name,date:b.dataset.d});return open_(cur.name)}
+if(a=='fix'){const hi=prompt(b.dataset.en,b.dataset.en==cur.title?cur.title_hi:b.textContent);if(!hi)return;await api('fix_name',{en:b.dataset.en,hi,film:cur.name});return open_(cur.name)}
+if(a=='edit'){const title=prompt('Title (English)',cur.title);if(!title)return;const title_hi=prompt('हिन्दी नाम',cur.title_hi)||'',year=+prompt('Year',cur.year)||0,poster=prompt('Poster link (https://)',cur.poster||'')||'';await api('edit_film',{name:cur.name,title,title_hi,year,poster});return open_(cur.name)}
+if(a=='del'){if(!confirm(x.del+'?'))return;await api('delete_film',{name:cur.name});$('#det').close();return show()}
+return det0(e)};
 api('members').then(p=>{people=p;show()});
 })();

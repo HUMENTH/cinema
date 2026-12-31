@@ -6,6 +6,6 @@ app_email = "admin@shivamdynamics.com"
 app_license = "mit"
 after_install = "cinema.setup.after_install"
 has_permission = {d: "cinema.perms.own" for d in ("Cinema Watch Log", "Cinema Watchlist", "Cinema Review", "Cinema Suggestion")}
-scheduler_events = {"daily_long": ["cinema.sync.daily"]}
+scheduler_events = {"daily_long": ["cinema.sync.daily"], "hourly_long": ["cinema.sync.refresh"], "daily": ["cinema.api.remind"]}
 website_route_rules = [{"from_route": "/cinema/film/<name>", "to_route": "cinema_film"}]
 standard_portal_menu_items = [{"title": "Cinema", "route": "/cinema", "role": "Cinema Member"}]

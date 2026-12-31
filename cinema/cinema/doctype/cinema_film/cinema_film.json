@@ -5,7 +5,7 @@
  "engine": "InnoDB",
  "autoname": "field:film_key",
  "title_field": "title",
- "modified": "2026-12-29 00:00:00",
+ "modified": "2026-12-31 00:00:00",
  "fields": [
   {
    "fieldname": "film_key",
@@ -134,6 +134,11 @@
    "fieldname": "tmdb_synced",
    "fieldtype": "Datetime",
    "label": "Tmdb Synced"
+  },
+  {
+   "fieldname": "title_hi_locked",
+   "fieldtype": "Check",
+   "label": "Title Hi Locked"
   }
  ],
  "field_order": [
@@ -161,7 +166,8 @@
   "rating",
   "votes",
   "release_date",
-  "tmdb_synced"
+  "tmdb_synced",
+  "title_hi_locked"
  ],
  "permissions": [
   {
