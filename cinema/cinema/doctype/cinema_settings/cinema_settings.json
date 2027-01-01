@@ -1,4 +1,41 @@
-{"doctype": "DocType", "name": "Cinema Settings", "module": "Cinema", "engine": "InnoDB", "issingle": 1, "modified": "2027-01-01 00:00:00",
- "field_order": ["tmdb_key"],
- "fields": [{"fieldname": "tmdb_key", "fieldtype": "Password", "label": "TMDB API Key", "description": "API key (v3 auth) from themoviedb.org > Settings > API"}],
- "permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1}]}
+{
+ "doctype": "DocType",
+ "name": "Cinema Settings",
+ "module": "Cinema",
+ "engine": "InnoDB",
+ "issingle": 1,
+ "modified": "2027-01-02 00:00:00",
+ "field_order": [
+  "tmdb_key",
+  "offline",
+  "offline_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "tmdb_key",
+   "fieldtype": "Password",
+   "label": "TMDB API Key",
+   "description": "API key (v3 auth) from themoviedb.org > Settings > API"
+  },
+  {
+   "fieldname": "offline",
+   "fieldtype": "Check",
+   "label": "Offline mode (serve images from this server)",
+   "description": "Downloads posters, backdrops and cast photos, and renews them every 5 months."
+  },
+  {
+   "fieldname": "offline_status",
+   "fieldtype": "Data",
+   "label": "Downloaded",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ]
+}

@@ -1,12 +1,15 @@
 import frappe
 from frappe.utils import today
 
+from cinema.offline import base
+
 no_cache = 1
 CARD = ["name", "title", "title_hi", "year", "poster"]
 
 
 def get_context(context):
     context.title = "Shivam Cinema"
+    context.img = base()
     context.full_width = 1
     context.no_breadcrumbs = 1
     context.guest = frappe.session.user == "Guest"
