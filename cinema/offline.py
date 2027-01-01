@@ -78,7 +78,8 @@ def _step(budget, force):
     top = folder()
     now, need = time.time(), wanted()
     have = {p.relative_to(top).as_posix(): p.stat().st_mtime for p in top.rglob("*") if p.is_file()}
-    for name in [n for n, at in have.items() if n not in need or now - at > 180 * DAY]:
+    purge = frappe.db.get_single_value("Cinema Settings", "purge_old")
+    for name in [n for n, at in have.items() if n not in need or (purge and now - at > 180 * DAY)]:
         (top / name).unlink(missing_ok=True)
         del have[name]
     if not on:

@@ -76,6 +76,9 @@ def daily():
             frappe.db.commit()
             page += 1
     # TMDB terms: nothing cached longer than 6 months
+    if not frappe.db.get_single_value("Cinema Settings", "purge_old"):
+        frappe.db.commit()
+        return
     for name in frappe.get_all("Cinema Film", {"tmdb_synced": ["<", add_days(now_datetime(), -180)]}, pluck="name"):
         frappe.db.set_value("Cinema Film", name, {"poster": "", "backdrop": "", "overview": "", "overview_hi": "", "cast_json": "[]", "cast_text": "", "tmdb_synced": None})
     frappe.db.commit()

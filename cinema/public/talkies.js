@@ -1,7 +1,6 @@
 (()=>{const root=document.getElementById('cine'),bar=root&&root.querySelector('.bar');if(!bar)return;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),hi=()=>(localStorage.L||'hi')=='hi',T=f=>hi()?f.title_hi||f.title:f.title;
 const api=async m=>{const[n,a]=[].concat(m);const r=await fetch('/api/method/cinema.talkies.'+n,{method:'POST',headers:{'Content-Type':'application/json','X-Frappe-CSRF-Token':CSRF},body:JSON.stringify(a||{})});return(await r.json()).message};
-if(!sessionStorage.curtain){sessionStorage.curtain=1;document.body.insertAdjacentHTML('beforeend','<div class="curtain"><i></i><i></i></div>');setTimeout(()=>document.querySelector('.curtain').remove(),1900)}
 bar.insertAdjacentHTML('afterend','<div class="shows"><button data-s="time">⏳ टाइम मशीन</button><button data-s="album">🎟 टिकट एल्बम</button><button data-s="quiz">🧩 आज की पहेली</button></div>');
 document.body.insertAdjacentHTML('beforeend','<dialog id="stage"></dialog>');const stage=document.getElementById('stage');
 const show=(title,html)=>{stage.innerHTML='<button class="x">✕</button><h2>'+title+'</h2>'+html;if(!stage.open)stage.showModal()};

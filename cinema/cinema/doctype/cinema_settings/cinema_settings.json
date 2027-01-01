@@ -4,11 +4,12 @@
  "module": "Cinema",
  "engine": "InnoDB",
  "issingle": 1,
- "modified": "2027-01-02 00:00:00",
+ "modified": "2027-01-02 10:00:00",
  "field_order": [
   "tmdb_key",
   "offline",
-  "offline_status"
+  "offline_status",
+  "purge_old"
  ],
  "fields": [
   {
@@ -28,6 +29,12 @@
    "fieldtype": "Data",
    "label": "Downloaded",
    "read_only": 1
+  },
+  {
+   "fieldname": "purge_old",
+   "fieldtype": "Check",
+   "label": "Delete TMDB data older than 6 months",
+   "description": "TMDB terms require this. Off: old copies are kept if they cannot be refreshed."
   }
  ],
  "permissions": [
