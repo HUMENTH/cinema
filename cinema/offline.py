@@ -50,6 +50,18 @@ def fetch(name, dest):  # runs in a thread: no frappe calls here
     return False
 
 
+def folder():
+    """Images live outside public/files, linked in: site backups do not follow the link."""
+    link = Path(frappe.get_site_path("public", "files", "tmdb")).absolute()
+    store = Path(frappe.get_site_path("tmdb-images")).resolve()
+    if link.is_dir() and not link.is_symlink() and not store.exists():
+        link.rename(store)
+    store.mkdir(exist_ok=True)
+    if not link.is_symlink():
+        link.symlink_to(store)
+    return store
+
+
 def step(budget=1200, force=False):
     try:
         with filelock("cinema_offline", timeout=1):
@@ -59,12 +71,13 @@ def step(budget=1200, force=False):
 
 
 def _step(budget, force):
-    top = Path(frappe.get_site_path("public", "files", "tmdb")).resolve()
     on = force or enabled()
-    if not on and not top.exists():
+    old = Path(frappe.get_site_path("public", "files", "tmdb"))
+    if not on and not (old.exists() or Path(frappe.get_site_path("tmdb-images")).exists()):
         return
+    top = folder()
     now, need = time.time(), wanted()
-    have = {p.relative_to(top).as_posix(): p.stat().st_mtime for p in top.rglob("*") if p.is_file()} if top.exists() else {}
+    have = {p.relative_to(top).as_posix(): p.stat().st_mtime for p in top.rglob("*") if p.is_file()}
     for name in [n for n, at in have.items() if n not in need or now - at > 180 * DAY]:
         (top / name).unlink(missing_ok=True)
         del have[name]
