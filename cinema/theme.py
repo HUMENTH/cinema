@@ -6,20 +6,20 @@ NAME = "Shivam Cinema"
 SCSS = """
 @import url("https://fonts.googleapis.com/css2?family=Rozha+One&display=swap");
 .navbar-brand{font-family:"Rozha One",serif}
-body{background:#0b0a0f;color:#f5f0f9}
-.navbar{background:#0b0a0f!important;border-bottom:1px solid #26232e;position:sticky;top:0;z-index:1020}
+body{background:#17060b;color:#f5f0f9}
+.navbar{background:#17060b!important;border-bottom:1px solid #4a1b26;position:sticky;top:0;z-index:1020}
 .navbar-brand{color:#ffc857!important;font-weight:800;font-size:1.35rem}
 .navbar .nav-link,.navbar .navbar-toggler,.navbar .btn-login-area a{color:#f5f0f9!important}
-.web-footer{background:#08070b;border-top:1px solid #26232e;color:#aca2b8;padding:1.5rem 0;min-height:0;margin:0}
+.web-footer{background:#0f0306;border-top:1px solid #4a1b26;color:#aca2b8;padding:1.5rem 0;min-height:0;margin:0}
 .web-footer a,.web-footer .footer-powered{color:#aca2b8}
 h1,h2,h3,h4,h5,h6,label,.control-label,.dropdown-item{color:#f5f0f9}
-.dropdown-menu,.page-card,.card,.web-form,.web-form-container,.web-form-header,.web-form-footer{background:#15131b!important;color:#f5f0f9;border-color:#26232e!important}
-.dropdown-item:hover{background:#26232e;color:#ffc857}
-.form-control,.page-card input{background:#26232e!important;color:#f5f0f9!important;border-color:#3a3148!important}
+.dropdown-menu,.page-card,.card,.web-form,.web-form-container,.web-form-header,.web-form-footer{background:#2a0f17!important;color:#f5f0f9;border-color:#4a1b26!important}
+.dropdown-item:hover{background:#4a1b26;color:#ffc857}
+.form-control,.page-card input{background:#4a1b26!important;color:#f5f0f9!important;border-color:#3a3148!important}
 .web-form-skeleton{display:none!important}
 .web-form-title,.web-form-head .ellipsis,.web-form-title h1{overflow:visible!important;white-space:normal;line-height:1.6!important;padding-top:.15em}
-.success-page{background:#15131b!important;border-color:#26232e!important;color:#f3eee7}
-.success-page .success-title,.success-page .success-message,.success-page .success-footer,.success-page p,.success-page div{color:#f3eee7!important}
+.success-page{background:#2a0f17!important;border-color:#4a1b26!important;color:#fff1d6}
+.success-page .success-title,.success-page .success-message,.success-page .success-footer,.success-page p,.success-page div{color:#fff1d6!important}
 .success-page a{color:#ffc857!important;text-decoration:underline}.success-page .success-icon{stroke:#ffc857}
 .web-footer .text-muted,.web-footer .footer-info{color:#c9b8bd!important}
 .web-form .btn,.page-card .btn{min-height:44px}
